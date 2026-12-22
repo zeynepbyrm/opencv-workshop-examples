@@ -3,7 +3,7 @@ import os#operating system artık kamera veri kaydı vs olacak.
 import cv2
 import numpy as np
 
-a = np.uint8([[250]])
+a = np.uint8([[250]])#0-255 arası sayı tutan numpy dizisi 
 b = np.uint8([[20]])
 
 print("=" * 55)
@@ -13,7 +13,7 @@ print("  NumPy   : 250 + 20 = " + str(int((a + b)[0][0])).rjust(3)
       + "   <- TAŞTI, başa döndü!")
 print("  cv2.add : 250 + 20 = " + str(int(cv2.add(a, b)[0][0])).rjust(3)
       + "   <- DOYDU, 255'te kaldı")
-print("\n  Kural: Görüntü aritmetiğinde cv2.add / cv2.subtract kullanın.\n")
+print("\n  Kural: Görüntü aritmetiğinde cv2.add / cv2.subtract kullanın.\n")#piksel toplama çıkarma için
 
 
 def filigran_uret(genislik, yukseklik):
@@ -65,7 +65,7 @@ def canli_filigran(kaynak=0):
     while True:
         ok, kare = kap.read()
         if not ok:
-            kap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            kap.set(cv2.CAP_PROP_POS_FRAMES, 0)#videoyu başa sarar.
             continue
 
         kare = cv2.resize(kare, (w, h))
@@ -97,9 +97,9 @@ def canli_filigran(kaynak=0):
         elif tus == ord("s"):
             parlaklik = max(-100, parlaklik - 5)
         elif tus == ord("k"):
-            os.makedirs("ciktilar", exist_ok=True)
+            os.makedirs("ciktilar", exist_ok=True)#klasör oluşturma.
             ad = "ciktilar/filigranli_" + str(sayac).zfill(3) + ".jpg"
-            cv2.imwrite(ad, sonuc)
+            cv2.imwrite(ad, sonuc)#işlenen kareyi dosya adıyla diske kaydeder.
             print("  [✓] Kaydedildi: " + ad)
             sayac += 1
 

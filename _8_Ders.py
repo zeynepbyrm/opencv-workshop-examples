@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-from d03_01_histogram_analizi import histogram_ciz, histogram_yorumla
+from d03_01_histogram_analizi import histogram_ciz, histogram_yorumla #fonksiyonları içeri aktardık.
 
 PENCERE = "3. Ders - Canli Histogram"
 YEDEK_VIDEO = "veri/video/ornek.mp4"
@@ -37,7 +37,7 @@ def calistir(kaynak=0):
             if kamera_mi:
                 print("[!] Kameradan kare alınamadı, çıkılıyor.")
                 break
-            kap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            kap.set(cv2.CAP_PROP_POS_FRAMES, 0)#yedek video bittiğinde başa sarıyormuş.
             ok, kare = kap.read()
             if not ok:
                 print("[!] Video okunamıyor, çıkılıyor.")
@@ -72,7 +72,7 @@ def calistir(kaynak=0):
         cv2.putText(hist, "CANLI HISTOGRAM", (10, 24),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1)
 
-        cv2.imshow(PENCERE, np.hstack([sol, hist]))
+        cv2.imshow(PENCERE, np.hstack([sol, hist]))#histogram ve görüntüyü tek pencerede gösterir.
 
         tus = cv2.waitKey(1) & 0xFF
         if tus == ord("q"):
@@ -86,7 +86,7 @@ def calistir(kaynak=0):
         elif tus == ord("c"):
             kip = "clahe"
 
-        if cv2.getWindowProperty(PENCERE, cv2.WND_PROP_VISIBLE) < 1:
+        if cv2.getWindowProperty(PENCERE, cv2.WND_PROP_VISIBLE) < 1: #çarpıya basıldıysa döngüyü sonlandırır.
             break
 
     kap.release()

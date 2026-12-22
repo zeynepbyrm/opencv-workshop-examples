@@ -5,11 +5,11 @@ import numpy as np
 
 
 def islem_uygula(kare):
-    gri = cv2.cvtColor(kare, cv2.COLOR_BGR2GRAY)
-    gri = cv2.GaussianBlur(gri, (5, 5), 0)#gürültüyü giderme bulanıklığı giderme tarzı bir şey yapıyormuş.
-    kenar = cv2.Canny(gri, 80, 160)
+    gri = cv2.cvtColor(kare, cv2.COLOR_BGR2GRAY)#kareyi griye çevirir.
+    gri = cv2.GaussianBlur(gri, (5, 5), 0)#gürültüyü giderme bulanıklığı giderme tarzı bir şey yapıyormuş.(gürültüyü azaltmak için bulanıklaştırıyormuş)
+    kenar = cv2.Canny(gri, 80, 160)#kenarları tespit ediyor.
 
-    renkli_kenar = np.zeros_like(kare)
+    renkli_kenar = np.zeros_like(kare)#aynı boyutta boş görüntü açıyor.
     renkli_kenar[:, :, 1] = kenar
 
     return cv2.addWeighted(kare, 0.85, renkli_kenar, 0.9, 0)
@@ -63,7 +63,7 @@ def kaydet(kaynak=0, sure_sn=10, cikti="ciktilar/islenmis_video.mp4"):
         cv2.putText(islenmis, "REC", (genislik - 100, 38),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
 
-        yazici.write(islenmis)
+        yazici.write(islenmis)#işlenen kareleri video dosyasına ekler.
         sayac += 1
 
         oran = sayac / hedef_kare
@@ -80,7 +80,7 @@ def kaydet(kaynak=0, sure_sn=10, cikti="ciktilar/islenmis_video.mp4"):
     yazici.release()
     cv2.destroyAllWindows()
 
-    boyut_mb = os.path.getsize(cikti) / (1024 * 1024)
+    boyut_mb = os.path.getsize(cikti) / (1024 * 1024)#MB a çevirme
     print("\n\n  [✓] Tamamlandı: " + cikti + "  ("
           + format(boyut_mb, ".2f") + " MB, " + str(sayac) + " kare)")
 

@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-np.random.seed(42)
+np.random.seed(42)#gürültü üretimini sabitler.
 
 
 def gaussian_gurultu(gorsel, siddet=25):
@@ -14,7 +14,7 @@ def tuz_biber_gurultu(gorsel, oran=0.04):
     kirli = gorsel.copy()
     toplam = gorsel.shape[0] * gorsel.shape[1]
     adet = int(toplam * oran / 2)
-
+#tuz-biber gürültüsü oluşturma
     ys = np.random.randint(0, gorsel.shape[0], adet)
     xs = np.random.randint(0, gorsel.shape[1], adet)
     kirli[ys, xs] = 255
@@ -26,7 +26,7 @@ def tuz_biber_gurultu(gorsel, oran=0.04):
     return kirli
 
 
-def psnr(orijinal, islenmis):
+def psnr(orijinal, islenmis):#pnsr puanı hesaplama 
     mse = np.mean((orijinal.astype(np.float64) - islenmis.astype(np.float64)) ** 2)
     if mse == 0:
         return float("inf")
@@ -66,12 +66,12 @@ def filtre_yarismasi(temiz, kirli):
     for ad in sonuc:
         print(f"  {ad:10} PSNR = {puan[ad]:5.2f} dB")
 
-    kazanan = max(puan, key=puan.get)
+    kazanan = max(puan, key=puan.get) # En yüksek PSNR puanını alan filtreyi seçer.
     return sonuc, puan, kazanan
 
 
 if __name__ == "__main__":
-    temiz = cv2.imread("veri/resim/ornek.jpg", cv2.IMREAD_GRAYSCALE)
+    temiz = cv2.imread("veri/resim/ornek.jpg", cv2.IMREAD_GRAYSCALE)#Örnek resmi doğrudan tek kanallı gri tonlamalı olarak okur.
     if temiz is None:
         temiz = temiz_uret()
     temiz = cv2.resize(temiz, (340, 260))

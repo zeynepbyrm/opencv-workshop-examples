@@ -32,7 +32,7 @@ def kamera_alma():
         if not ok:
             break
         kare = cv2.resize(kare, (400,300))
-        kare = cv2.flip(kare, 1) #0 verirsen aynalıyormuş 
+        kare = cv2.flip(kare, 1) #1 verirsen aynalıyormuş. 0 verirsen baş aşağı döndürür.
         cv2.imshow("Kamera Çalışıyor", kare)
 
         if cv2.waitKey(1) & 0xFF == ord("q"):

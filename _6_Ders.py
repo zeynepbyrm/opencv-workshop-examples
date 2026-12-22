@@ -3,8 +3,8 @@ import numpy as np
 
 
 def histogram_ciz(gri, genislik=256, yukseklik=200, renk=(80, 220, 255)):
-    hist = cv2.calcHist([gri], [0], None, [256], [0, 256]).ravel()
-    hist = cv2.normalize(hist, None, 0, yukseklik - 10, cv2.NORM_MINMAX).ravel()
+    hist = cv2.calcHist([gri], [0], None, [256], [0, 256]).ravel()#histogramı hesaplıyormuş
+    hist = cv2.normalize(hist, None, 0, yukseklik - 10, cv2.NORM_MINMAX).ravel()#ölçeklendiriyor değerleri
 
     tuval = np.zeros((yukseklik, genislik, 3), dtype=np.uint8)
     tuval[:] = (28, 24, 20)
@@ -23,8 +23,8 @@ def histogram_ciz(gri, genislik=256, yukseklik=200, renk=(80, 220, 255)):
 
 
 def histogram_yorumla(gri):
-    ort = gri.mean()
-    std = gri.std()
+    ort = gri.mean()#ortalama parlaklık
+    std = gri.std()#standart sapma
 
     if ort < 70:
         teshis = "KARANLIK - az pozlanmis"
@@ -41,7 +41,7 @@ def histogram_yorumla(gri):
 def ornek_uret(tip):
     temel = np.zeros((240, 320), dtype=np.uint8)
     for y in range(240):
-        temel[y, :] = np.linspace(30, 220, 320).astype(np.uint8)
+        temel[y, :] = np.linspace(30, 220, 320).astype(np.uint8)#gradyan oluşturuyormuş
     cv2.circle(temel, (160, 120), 55, 240, -1)
     cv2.rectangle(temel, (20, 20), (90, 90), 15, -1)
 
@@ -65,7 +65,7 @@ if __name__ == "__main__":
         teshis, ort, std = histogram_yorumla(gri)
         print(f"  {tip:16} ->  ortalama={ort:6.1f}  std={std:5.1f}   {teshis}")
 
-        gri3 = cv2.cvtColor(cv2.resize(gri, (256, 200)), cv2.COLOR_GRAY2BGR)
+        gri3 = cv2.cvtColor(cv2.resize(gri, (256, 200)), cv2.COLOR_GRAY2BGR)#tek kanallı görüntüyü 3 kanallıya(BGR) çeviriyor.
         cv2.putText(gri3, tip, (8, 22), cv2.FONT_HERSHEY_SIMPLEX,
                     0.55, (0, 255, 255), 2)
 
