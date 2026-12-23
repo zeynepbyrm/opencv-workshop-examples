@@ -17,4 +17,6 @@ Kontrast artırma için histogram germe, histogram eşitleme ve CLAHE yöntemler
 Kamera veya videodan canlı görüntü alıp gri tonlamaya çevirir. Kontrast yöntemini anlık değiştirir. Sol tarafta işlenmiş kareyi ve pozlama bilgilerini, sağ tarafta canlı histogram grafiğini yan yana gösterir (`q` veya pencereyi kapatarak çıkılır).
 ## _9_ders.py
 Gri tonlamalı bir görüntüye iki farklı gürültü ekler; ardından ortalama, Gauss ve medyan filtrelerini uygulayıp PSNR (dB) puanına göre karşılaştırır ve sonuçları iki ayrı panelde yan yana gösterir.
-
+## _10_ders.py
+Kameradan (veya kamera açılmazsa yedek videodan) alınan görüntülere gerçek zamanlı gürültü temizleme filtreleri uygular ve orijinal görüntü, filtrelenmiş görüntü ile silinen farkı tek pencerede yan yana karşılaştırır.
+## _11_ders.py
